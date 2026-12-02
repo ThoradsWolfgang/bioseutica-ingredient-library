@@ -7,13 +7,13 @@
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:type" content="{{ og_type|default('website') }}">
-<meta property="og:site_name" content="Bioseutica Ingredient Library">
+<meta property="og:site_name" content="{{ site_name }}">
 <meta property="og:title" content="{{ og_title|default(page_title) }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#145E6C">
+<meta name="theme-color" content="#0E3F47">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,14 +26,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Bioseutica Ingredient Library, home"><b>Bioseutica</b><span>Ingredient Library</span></a>
+    <a class="brand" href="/" aria-label="{{ site_name }}, home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E3F47"/><path d="M32 9c-10.5 0-18 15.5-18 27a18 18 0 0 0 36 0C50 24.5 42.5 9 32 9z" fill="#F5F7F6"/><circle cx="32" cy="38" r="8.5" fill="#F3B53F"/></svg>
+      <span><b>{{ site_name }}</b><span>Published by Bioseutica</span></span>
+    </a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="/products/"{% if section == 'products' %} aria-current="page"{% endif %}>Products</a>
       <a href="/applications/"{% if section == 'applications' %} aria-current="page"{% endif %}>Applications</a>
-      <a href="/guides/"{% if section == 'guides' %} aria-current="page"{% endif %}>Guides</a>
+      <a href="/science/"{% if section == 'science' %} aria-current="page"{% endif %}>Science</a>
+      <a href="/science/history-of-lysozyme/"{% if section == 'history' %} aria-current="page"{% endif %}>History</a>
       <a href="/about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
     </nav>
-    <a class="btn small head-cta" href="/request/?type=sample">Request a sample</a>
+    <a class="btn small head-cta" href="/ask/">Ask a specialist</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
 </header>
@@ -44,37 +48,38 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h2>Bioseutica Ingredient Library</h2>
-        <p>Published by Bioseutica BV, Zeewolde, the Netherlands. It documents the group's egg-white proteins, lysozyme products and pancreatic enzymes for business customers.</p>
-        <p>Product pages on <a href="https://www.bioseutica.com/products">bioseutica.com</a> are the official source for specifications and documents.</p>
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#145E6C"/><path d="M32 9c-10.5 0-18 15.5-18 27a18 18 0 0 0 36 0C50 24.5 42.5 9 32 9z" fill="#F5F7F6"/><circle cx="32" cy="38" r="8.5" fill="#F3B53F"/></svg>
+          <span><b>{{ site_name }}</b><span>Published by Bioseutica</span></span>
+        </a>
+        <p>The science of egg-white proteins and the enzymes that work alongside them: what they are, how they work and where they are used. Specifications, documents and ordering are on <a href="https://www.bioseutica.com">bioseutica.com</a>.</p>
       </div>
       <div>
         <h2>Products</h2>
         <ul>
-          <li><a href="/products/#lysozyme">Lysozyme range</a></li>
-          <li><a href="/products/#egg-proteins">Egg-white proteins</a></li>
-          <li><a href="/products/#specialties">Specialty ingredients</a></li>
-          <li><a href="/products/#enzymes">Enzymes</a></li>
+          {% for fam in families %}<li><a href="/products/#{{ fam.key }}">{{ fam.name }}</a></li>
+          {% endfor %}
         </ul>
       </div>
       <div>
         <h2>Applications</h2>
         <ul>
-          {% for a in nav_apps %}<li><a href="/applications/{{ a.slug }}/">{{ a.name }}</a></li>
+          {% for a in applications[:6] %}<li><a href="{{ a.href }}">{{ a.name }}</a></li>
           {% endfor %}
+          <li><a href="/applications/">All applications</a></li>
         </ul>
       </div>
       <div>
-        <h2>Company</h2>
+        <h2>Science</h2>
         <ul>
-          <li><a href="/about/">About Bioseutica</a></li>
-          <li><a href="/request/">Contact and requests</a></li>
+          {% for g in science[:5] %}<li><a href="{{ g.href }}">{{ g.name }}</a></li>
+          {% endfor %}
+          <li><a href="/about/">About</a></li>
           <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="https://www.bioseutica.com">bioseutica.com</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">Content is for business-to-business use only and is not medical advice. Regulatory status varies by country, so check local rules on use and claims before launching a product. Information is given in good faith without warranty, and buyers should confirm suitability for their own use. NA2R®, LYSOBIER®, LYSOLAC®, LYSOVIN™, inovapure®, Entegard®, LysOHT®, LYSOGUARD®, AQUATRYP™ and Bioseutica® are trademarks of the Bioseutica group. © {{ year }} Bioseutica BV. Last reviewed {{ reviewed }}.</p>
+    <p class="legal">{{ site_name }} is published by Bioseutica BV, Zeewolde, the Netherlands. Content is for business-to-business use only and is not medical advice. Regulatory status varies by country, so check local rules on use and claims before launching a product. NA2R®, LYSOBIER®, LYSOLAC®, LYSOVIN™, inovapure®, Entegard®, LysOHT®, LYSOGUARD®, AQUATRYP™ and Bioseutica® are trademarks of the Bioseutica group. © {{ year }} Bioseutica BV. Last reviewed {{ reviewed }}.</p>
   </div>
 </footer>
 <script src="/static/site.js?v={{ version }}" defer></script>

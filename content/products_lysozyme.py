@@ -27,6 +27,7 @@ PRODUCTS = [
 ],
 "body": """
 <h2>What lysozyme does</h2>
+[[diagram:mechanism]]
 <p>Bacterial cell walls are held together by peptidoglycan, a mesh of sugar chains cross-linked by short peptides. Lysozyme cuts the bond between two of those sugars, N-acetylmuramic acid and N-acetylglucosamine. In Gram-positive bacteria, where peptidoglycan sits on the outside of the cell, the wall weakens and the cell bursts under its own osmotic pressure.</p>
 <p>Gram-negative bacteria are shielded by an outer membrane, so the enzymatic effect is weaker. Lysozyme still binds the negatively charged lipopolysaccharides on that membrane, and Bioseutica cites work showing it can cross both membranes of <i>E. coli</i>. In vitro studies have also reported activity against some viruses and against the yeast <i>Candida albicans</i>.</p>
 
@@ -301,6 +302,7 @@ PRODUCTS = [
 <p>Spores of <i>Clostridium tyrobutyricum</i> get into milk, often from silage, and survive pasteurization. Weeks into ripening they germinate and ferment lactate into butyric acid and gas. The result is cracks, slits, swollen wheels and off-flavours, sometimes long after the cheese has left the vat.</p>
 
 <h2>How LYSOLAC® works</h2>
+[[diagram:lateblowing]]
 <p>At the pH of milk, lysozyme carries a positive charge and binds to negatively charged casein. That means it stays in the curd instead of draining away with the whey, and it stays active throughout ripening. Gram-positive bacteria such as <i>C. tyrobutyricum</i> are killed as their cell walls break down, including cells that emerge as spores germinate during ripening.</p>
 
 <h2>Cheeses it is used in</h2>

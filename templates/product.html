@@ -1,47 +1,55 @@
 {% extends "base.html" %}
 {% from "macros.html" import strip, request_form, faq_list, related_list %}
 {% block main %}
+<header class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/products/#{{ p.family }}">{{ family_name }}</a></li>
+      <li aria-current="page">{{ p.h1 }}</li>
+    </ol></nav>
+    <div>
+      <h1>{{ p.h1 }}</h1>
+      <p class="tagline">{{ p.tagline }}</p>
+      <p class="badge">Bioseutica product: <b>{{ p.name }}</b></p>
+    </div>
+    <div class="hero-ico">{{ p.icon_svg|safe }}</div>
+  </div>
+</header>
 <div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol>
-    <li><a href="/">Library</a></li>
-    <li><a href="/products/#{{ p.family }}">{{ family_name }}</a></li>
-    <li aria-current="page">{{ p.name }}</li>
-  </ol></nav>
-  <header class="page-head">
-    <h1>{{ p.name }}</h1>
-    <p class="tagline">{{ p.tagline }}</p>
-  </header>
   <div class="layout">
     <article class="prose">
       <p class="lede">{{ p.lede|safe }}</p>
-      <div class="actions">
-        <a class="btn" href="#request" data-request-type="spec_sheet">Request a spec sheet</a>
-        <a class="btn ghost" href="#request" data-request-type="sample">Request a sample</a>
-      </div>
       {% if fraction %}
-      <figure class="fraction" data-strip>
+      <figure class="fraction">
         {{ strip(fractions, focus=fraction.key) }}
-        <figcaption>{{ fraction.name }} is about {{ fraction.pct_label }} of hen egg-white protein. <a href="/#albumen-h">See the full composition</a>.</figcaption>
+        <figcaption>{{ fraction.name }} is about {{ fraction.pct_label }} of hen egg-white protein. <a href="/science/egg-white-proteins/">What's in an egg white</a>.</figcaption>
       </figure>
       {% endif %}
       {{ body|safe }}
       {% if apps %}
-      <h2>Applications</h2>
-      <ul>{% for a in apps %}<li><a href="/applications/{{ a.slug }}/">{{ a.name }}</a></li>{% endfor %}</ul>
+      <h2>Where it is used</h2>
+      <ul class="related">{% for a in apps %}<li><a href="{{ a.href }}"><b>{{ a.name }}</b><span>{{ a.short }}</span></a></li>{% endfor %}</ul>
       {% endif %}
       {{ faq_list(p.faqs) }}
       {{ request_form(product=p) }}
       {{ related_list(related) }}
-      <p class="source-note">Summarized from Bioseutica's technical information. Specifications can change, so the <a href="{{ p.official }}">official {{ p.name }} product page on bioseutica.com</a> and the current technical data sheet take precedence. Last reviewed {{ reviewed }}.</p>
+      <p class="source-note">This page explains the science and uses of {{ p.name }}. For current specifications, technical data sheets, certificates and ordering, see the <a href="{{ p.official }}">{{ p.name }} page on bioseutica.com</a>. Last reviewed {{ reviewed }}.</p>
     </article>
-    <aside class="facts" aria-labelledby="facts-h">
-      <h2 id="facts-h">Key facts</h2>
-      <dl>
-        {% for k, v in p.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>
-        {% endfor %}
-      </dl>
-      <a class="btn" href="#request" data-request-type="spec_sheet">Request documents</a>
-      <p class="official"><a href="{{ p.official }}">{{ p.name }} on bioseutica.com</a></p>
+    <aside class="aside" aria-label="At a glance">
+      <div class="panel">
+        <h2>At a glance</h2>
+        <dl>
+          {% for k, v in p.facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>
+          {% endfor %}
+        </dl>
+      </div>
+      <div class="panel cta">
+        <h2>Specs, documents and ordering</h2>
+        <p>Data sheets, certificates and samples for {{ p.name }} are on Bioseutica's site.</p>
+        <a class="btn yolk" href="{{ p.official }}">{{ p.name }} on bioseutica.com</a>
+        <a class="btn light" href="#ask">Ask a specialist</a>
+      </div>
     </aside>
   </div>
 </div>

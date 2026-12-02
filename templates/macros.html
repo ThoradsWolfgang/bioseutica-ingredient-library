@@ -1,24 +1,21 @@
-{% macro strip(fractions, focus=None, labels=False) -%}
-<div class="strip{% if focus %} focus{% endif %}" role="img" aria-label="Share of hen egg-white protein: {% for f in fractions %}{{ f.name }} about {{ f.pct_label }}{% if not loop.last %}, {% endif %}{% endfor %}">
-{%- for f in fractions %}
-  {%- if f.slug %}<a class="seg-{{ f.key }}{% if focus == f.key %} is-focus{% endif %}" data-seg="{{ f.key }}" href="/products/{{ f.slug }}/" style="flex: {{ f.pct }} 0 0" tabindex="-1" aria-hidden="true">{% if labels and f.pct >= 10 %}<span class="seg-label">{{ f.name }}<em>{{ f.pct_label }}</em></span>{% endif %}</a>
-  {%- else %}<span class="other" style="flex: {{ f.pct }} 0 0" aria-hidden="true">{% if labels %}<span class="seg-label">{{ f.name }}<em>{{ f.pct_label }}</em></span>{% endif %}</span>{% endif %}
-{%- endfor %}
+{% macro strip(fractions, focus=None) -%}
+<div class="strip{% if focus %} focus{% endif %}" aria-hidden="true">
+{%- for f in fractions %}<span class="seg-{{ f.key }}{% if focus == f.key %} is-focus{% endif %}" style="flex: {{ f.pct }} 0 0"></span>{% endfor -%}
 </div>
 {%- endmacro %}
 
-{% macro request_form(product=None, products=None, heading="Request a spec sheet, sample or quote") -%}
-<section class="request" id="request" aria-labelledby="request-h">
-  <h2 id="request-h">{{ heading }}</h2>
-  <p>{% if product %}Tell us what you're working on and Bioseutica's technical team will reply about {{ product.name }}.{% else %}Tell us what you're working on and Bioseutica's technical team will reply with documents, samples or pricing.{% endif %}</p>
+{% macro request_form(product=None, products=None, heading="Ask Bioseutica's technical team") -%}
+<section class="request" id="ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">{{ heading }}</h2>
+  <p>{% if product %}Questions about {{ product.name }}, the science behind it or whether it suits your application? Bioseutica's specialists reply by email.{% else %}Questions about an ingredient, an application or the science? Bioseutica's specialists reply by email, and can send documents and samples.{% endif %}</p>
   <form id="request-form" novalidate>
     <fieldset class="full">
       <legend>What do you need?</legend>
       <div class="choices">
-        <label><input type="radio" name="request_type" value="spec_sheet" checked><span>Spec sheet</span></label>
-        <label><input type="radio" name="request_type" value="sample"><span>Sample</span></label>
-        <label><input type="radio" name="request_type" value="quote"><span>Quote</span></label>
-        <label><input type="radio" name="request_type" value="technical_question"><span>Technical question</span></label>
+        <label><input type="radio" name="request_type" value="technical_question" checked><span>A technical answer</span></label>
+        <label><input type="radio" name="request_type" value="spec_sheet"><span>Documents</span></label>
+        <label><input type="radio" name="request_type" value="sample"><span>A sample</span></label>
+        <label><input type="radio" name="request_type" value="quote"><span>Pricing</span></label>
       </div>
     </fieldset>
     <div class="form-grid" style="margin-top:18px">
@@ -28,10 +25,10 @@
       <input type="hidden" name="product_line" value="{{ product.product_line }}">
       {% else %}
       <div class="full">
-        <label for="product-select">Product <span class="opt">(optional)</span></label>
+        <label for="product-select">Ingredient <span class="opt">(optional)</span></label>
         <select id="product-select" name="product_slug">
           <option value="">Not sure yet, or several</option>
-          {% for p in products %}<option value="{{ p.slug }}" data-name="{{ p.name }}" data-line="{{ p.product_line }}">{{ p.name }}</option>
+          {% for p in products %}<option value="{{ p.slug }}" data-name="{{ p.name }}" data-line="{{ p.product_line }}">{{ p.h1 }} ({{ p.name }})</option>
           {% endfor %}
         </select>
         <input type="hidden" name="product_name" value="">
@@ -45,23 +42,22 @@
       <div><label for="f-site">Company website <span class="opt">(optional)</span></label><input id="f-site" type="url" name="company_website" placeholder="company.com" autocomplete="url"></div>
       <div><label for="f-title">Job title <span class="opt">(optional)</span></label><input id="f-title" type="text" name="job_title" autocomplete="organization-title"></div>
       <div><label for="f-country">Country</label><input id="f-country" type="text" name="country" autocomplete="country-name"></div>
-      <div><label for="f-app">What will you use it in? <span class="opt">(optional)</span></label><input id="f-app" type="text" name="application" placeholder="e.g. non-alcoholic IPA, gummy, broiler feed"></div>
-      <div class="full"><label for="f-msg">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
+      <div><label for="f-app">What are you making? <span class="opt">(optional)</span></label><input id="f-app" type="text" name="application" placeholder="e.g. non-alcoholic IPA, gummy, broiler feed"></div>
+      <div class="full"><label for="f-msg">Your question <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" type="text" name="website_url" tabindex="-1" autocomplete="off"></div>
     </div>
-    <p class="consent">Bioseutica uses these details only to answer your request. See the <a href="/privacy/">privacy notice</a>.</p>
-    <button class="btn" type="submit">Send request</button>
+    <p class="consent">Bioseutica uses these details only to answer you. See the <a href="/privacy/">privacy notice</a>.</p>
+    <button class="btn" type="submit">Send question</button>
     <div class="form-status" role="status" aria-live="polite"></div>
   </form>
 </section>
 {%- endmacro %}
 
-{% macro faq_list(faqs, heading="Questions buyers ask") -%}
+{% macro faq_list(faqs, heading="Common questions") -%}
 {% if faqs %}
 <section class="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">{{ heading }}</h2>
-  {% for q, a in faqs %}<h3>{{ q }}</h3>
-  <p>{{ a }}</p>
+  {% for q, a in faqs %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>
   {% endfor %}
 </section>
 {% endif %}
@@ -71,8 +67,15 @@
 {% if items %}
 <h2>{{ heading }}</h2>
 <ul class="related">
-  {% for p in items %}<li><a href="/products/{{ p.slug }}/">{{ p.name }}</a><span>{{ p.tagline }}</span></li>
+  {% for p in items %}<li><a href="{{ p.href }}"><b>{{ p.h1 }}</b><span>{{ p.tagline }}</span></a></li>
   {% endfor %}
 </ul>
 {% endif %}
+{%- endmacro %}
+
+{% macro product_list(prods) -%}
+<ul class="plist">
+  {% for p in prods %}<li><a href="{{ p.href }}"><span class="pi">{{ p.icon_svg|safe }}</span><span><span class="pt">{{ p.h1 }}</span>{% if p.name != p.h1 %}<span class="pb">{{ p.name }}</span>{% endif %}</span><span class="pd">{{ p.tagline }}</span></a></li>
+  {% endfor %}
+</ul>
 {%- endmacro %}

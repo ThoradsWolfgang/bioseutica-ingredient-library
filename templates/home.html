@@ -1,83 +1,111 @@
 {% extends "base.html" %}
-{% from "macros.html" import strip %}
+{% from "macros.html" import product_list %}
 {% block main %}
-<div class="wrap">
-  <section class="hero">
-    <h1>Egg-white proteins and enzymes, documented for formulators</h1>
-    <p class="intro">Bioseutica separates hen egg white into its individual proteins and extracts enzymes from porcine pancreas. This library covers each of its ingredients: what it does, the numbers behind it, and where it is permitted.</p>
-  </section>
-
-  <section class="albumen" data-strip aria-labelledby="albumen-h">
-    <h2 id="albumen-h">What hen egg-white protein is made of</h2>
-    <p class="sub">Approximate share of total egg-white protein. Each coloured band is a protein Bioseutica isolates. Select one to see its products.</p>
-    {{ strip(fractions, labels=True) }}
-    <ul class="legend">
-      {% for f in fractions %}
-      <li{% if f.slug %} data-seg="{{ f.key }}"{% endif %}>
-        <span class="key seg-{{ f.key }}{% if not f.slug %} other{% endif %}" aria-hidden="true"></span>
-        <span>{% if f.slug %}<a href="/products/{{ f.slug }}/"><b>{{ f.name }}</b></a>{% else %}<b>{{ f.name }}</b>{% endif %} <span class="pct">{{ f.pct_label }}</span></span>
-        <span class="uses">{{ f.uses }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
-
-  <section class="sources" aria-label="Other sources">
-    <div class="source">
-      <h3>From porcine pancreas</h3>
-      <p>Six trypsin grades, pancreatin and phospholipase A2, made by Neova Technologies in Canada.</p>
-      <ul>{% for s in ['trypsin','trypsin-se-pancreatin','phospholipase-a2'] %}<li><a href="/products/{{ s }}/">{{ by_slug[s].name }}</a></li>{% endfor %}</ul>
-    </div>
-    <div class="source">
-      <h3>From a cold-water aquatic source</h3>
-      <p>A non-mammalian trypsin reagent that detaches cells at room temperature.</p>
-      <ul><li><a href="/products/aquatryp/">{{ by_slug['aquatryp'].name }}</a></li></ul>
-    </div>
-    <div class="source">
-      <h3>Built on egg-white protein</h3>
-      <p>Hydrolysates, modified lysozyme and finished formulas.</p>
-      <ul>{% for s in ['na2r','lysoht','lysoguard-acnegel','lysoguard-immune'] %}<li><a href="/products/{{ s }}/">{{ by_slug[s].name }}</a></li>{% endfor %}</ul>
-    </div>
-    <div class="source">
-      <h3>In development</h3>
-      <p>A polyene antifungal looking for development partners.</p>
-      <ul><li><a href="/products/amcipatricin/">{{ by_slug['amcipatricin'].name }}</a></li></ul>
-    </div>
-  </section>
-</div>
-
-<section class="section" id="catalog-section">
+<section class="band-dark hero">
   <div class="wrap">
-    {% include "catalog_table.html" %}
+    <div>
+      <h1>The proteins inside an egg white, and what they do</h1>
+      <p class="intro">Egg white contains an enzyme that breaks open bacteria, a protein that locks away iron, and one that binds a vitamin more tightly than almost anything in nature. This is the science of those proteins and of the enzymes that work alongside them, and how food, feed and pharmaceutical companies use them.</p>
+      <div class="ctas">
+        <a class="btn yolk" href="/applications/">Explore applications</a>
+        <a class="btn light" href="/science/what-is-lysozyme/">How lysozyme works</a>
+      </div>
+      <p class="publisher">Published by Bioseutica, a protein and enzyme maker whose roots go back to 1947.</p>
+    </div>
+    <div class="hero-art">
+      {{ egg_chart|safe }}
+      <ul class="legend">
+        {% for f in fractions %}<li><span class="key seg-{{ f.key }}"></span>{% if f.href %}<a href="{{ f.href }}">{{ f.name }}</a>{% else %}{{ f.name }}{% endif %} <span class="pct">{{ f.pct_label }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><h2>Find by application</h2><p>Where each ingredient is used, and the questions buyers in each industry ask.</p></div></div>
-    <ul class="index">
-      {% for a in applications %}<li><a class="t" href="/applications/{{ a.slug }}/">{{ a.name }}</a><p>{{ a.lede }}</p></li>
+    <div class="section-head">
+      <div><h2>Applications</h2><p>Where these proteins and enzymes are used, and the problem each one solves.</p></div>
+      <a class="more" href="/applications/">All applications</a>
+    </div>
+    <ul class="app-grid">
+      {% for a in applications %}<li><a class="app-tile" href="{{ a.href }}"><span class="ico">{{ a.icon_svg|safe }}</span><h3>{{ a.name }}</h3><p>{{ a.short }}</p></a></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><div><h2>Guides</h2><p>Longer answers to the questions that come up most.</p></div></div>
-    <ul class="index">
-      {% for g in guides %}<li><a class="t" href="/guides/{{ g.slug }}/">{{ g.name }}</a><p>{{ g.lede }}</p></li>
-      {% endfor %}
-    </ul>
+<section class="section band-mint">
+  <div class="wrap feature">
+    <div class="copy">
+      <h2>How lysozyme breaks open bacteria</h2>
+      <p style="margin-top:16px">Bacteria are held together by a mesh of sugar chains called peptidoglycan. Lysozyme cuts the bond between two of those sugars. In Gram-positive bacteria, the mesh is on the outside, so the wall gives way and the cell bursts.</p>
+      <p>That one reaction is why lysozyme stops late blowing in cheese, protects unpasteurized beer, controls malolactic fermentation in wine and supports animals raised without antibiotics.</p>
+      <p><a href="/science/what-is-lysozyme/">Read the science of lysozyme</a></p>
+    </div>
+    {{ mechanism|safe }}
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="prose">
-      <h2>About this library</h2>
-      <p>Bioseutica publishes this library for formulators, food technologists, brewers, winemakers, nutritionists and lab scientists who need specifications and context in one place. The group's history goes back to 1947, and it has run an industrial-scale lysozyme plant since 1974. Its certifications include FSSC 22000, HACCP at its North American plants, GMP at its EU lysozyme plants, GDP from Swissmedic, and Kosher and Halal certification for lysozyme.</p>
-      <p><a href="/about/">More about Bioseutica</a> or <a href="/request/">send a request</a>.</p>
+    <div class="section-head">
+      <div><h2>Products</h2><p>Each ingredient, explained: what it is, how it works and what it is used for.</p></div>
+      <a class="more" href="/products/">All products</a>
+    </div>
+    <div class="fam-cards">
+      {% for fam in families %}
+      <div class="fam-card">
+        <h3><a href="/products/#{{ fam.key }}">{{ fam.name }}</a></h3>
+        <p>{{ fam.blurb }}</p>
+        <ul>{% for p in fam.products %}<li><a href="{{ p.href }}">{{ p.icon_svg|safe }}{{ p.h1 }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band-dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>A century of lysozyme</h2><p>Found in a scientist's runny nose, it became the first enzyme ever seen in three dimensions.</p></div>
+      <a class="more" href="/science/history-of-lysozyme/">Read the history</a>
+    </div>
+    <ol class="tl">
+      <li><b>1909</b><span>Egg white is shown to kill bacteria.</span></li>
+      <li><b>1922</b><span>Alexander Fleming names lysozyme, six years before penicillin.</span></li>
+      <li><b>1937</b><span>Lysozyme is crystallized for the first time.</span></li>
+      <li><b>1965</b><span>Its structure is the first enzyme solved by X-ray crystallography.</span></li>
+      <li><b>1974</b><span>The first industrial-scale lysozyme plant opens in the Netherlands.</span></li>
+      <li><b>2012</b><span>The EU permits lysozyme in unpasteurized beer.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Science</h2><p>Longer reads on how these proteins work.</p></div>
+      <a class="more" href="/science/">All science</a>
+    </div>
+    <ul class="sci-list">
+      {% for g in science %}<li{% if loop.first %} class="lead"{% endif %}><a href="{{ g.href }}"><span class="ico">{{ g.icon_svg|safe }}</span><h3>{{ g.name }}</h3><p>{{ g.lede }}</p></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="publisher-band">
+      <div>
+        <h2>Specifications, documents and ordering</h2>
+        <p>Egg White Science explains the science. For technical data sheets, certificates, samples and orders, go to Bioseutica's product pages, or ask a specialist here.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="https://www.bioseutica.com/products">Bioseutica products</a>
+        <a class="btn ghost" href="/ask/">Ask a specialist</a>
+      </div>
     </div>
   </div>
 </section>

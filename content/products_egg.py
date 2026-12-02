@@ -27,6 +27,7 @@ PRODUCTS = [
 "body": """
 <h2>The tryptophan bottleneck</h2>
 <p>Tryptophan is the dietary precursor of serotonin, but it has to compete for the transporter that carries it across the blood–brain barrier. Its competitors are the other large neutral amino acids (LNAAs): leucine, isoleucine, valine, phenylalanine and tyrosine. Most dietary protein contains far more of these than tryptophan, so eating more protein does not necessarily get more tryptophan into the brain.</p>
+[[diagram:trp]]
 <p>The ratio of tryptophan to LNAAs in blood plasma is the standard measure of how much tryptophan is available to the brain. NA2R® is designed to raise that ratio.</p>
 
 <h2>What the studies found</h2>

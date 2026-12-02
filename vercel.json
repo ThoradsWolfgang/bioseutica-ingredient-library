@@ -11,7 +11,7 @@
       "missing": [
         {
           "type": "host",
-          "value": "(www\\.)?bioseuticaingredients\\.com"
+          "value": "(www\\.)?eggwhitescience\\.com"
         }
       ],
       "headers": [
@@ -50,6 +50,108 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/products/lysolac/",
+      "destination": "/products/lysozyme-for-cheese/",
+      "permanent": true
+    },
+    {
+      "source": "/products/lysovin/",
+      "destination": "/products/lysozyme-for-wine/",
+      "permanent": true
+    },
+    {
+      "source": "/products/lysobier/",
+      "destination": "/products/lysozyme-for-beer/",
+      "permanent": true
+    },
+    {
+      "source": "/products/inovapure/",
+      "destination": "/products/feed-grade-lysozyme/",
+      "permanent": true
+    },
+    {
+      "source": "/products/entegard/",
+      "destination": "/products/lysozyme-feed-additives/",
+      "permanent": true
+    },
+    {
+      "source": "/products/api-lysozyme/",
+      "destination": "/products/pharmaceutical-lysozyme/",
+      "permanent": true
+    },
+    {
+      "source": "/products/affiavidin/",
+      "destination": "/products/modified-avidin/",
+      "permanent": true
+    },
+    {
+      "source": "/products/na2r/",
+      "destination": "/products/egg-white-hydrolysate-nootropic/",
+      "permanent": true
+    },
+    {
+      "source": "/products/lysoht/",
+      "destination": "/products/heat-treated-lysozyme/",
+      "permanent": true
+    },
+    {
+      "source": "/products/lysoguard-acnegel/",
+      "destination": "/products/egg-protein-blemish-gel/",
+      "permanent": true
+    },
+    {
+      "source": "/products/lysoguard-immune/",
+      "destination": "/products/lysozyme-zinc-immune/",
+      "permanent": true
+    },
+    {
+      "source": "/products/trypsin-i/",
+      "destination": "/products/high-purity-trypsin/",
+      "permanent": true
+    },
+    {
+      "source": "/products/trypsin-ii/",
+      "destination": "/products/low-chymotrypsin-trypsin/",
+      "permanent": true
+    },
+    {
+      "source": "/products/trypsin-iv/",
+      "destination": "/products/low-endotoxin-trypsin/",
+      "permanent": true
+    },
+    {
+      "source": "/products/trypsin-vi/",
+      "destination": "/products/trypsin-chymotrypsin-food/",
+      "permanent": true
+    },
+    {
+      "source": "/products/trypsin-se-pancreatin/",
+      "destination": "/products/pancreatin/",
+      "permanent": true
+    },
+    {
+      "source": "/products/aquatryp/",
+      "destination": "/products/cold-water-trypsin/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug/",
+      "destination": "/science/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/",
+      "destination": "/science/",
+      "permanent": true
+    },
+    {
+      "source": "/request/",
+      "destination": "/ask/",
+      "permanent": true
     }
   ]
 }

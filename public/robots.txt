@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bioseuticaingredients.com/sitemap.xml
+Sitemap: https://eggwhitescience.com/sitemap.xml

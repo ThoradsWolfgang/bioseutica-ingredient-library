@@ -9,9 +9,10 @@ GUIDES = [
 "lede": "Lysozyme is one of the best-understood enzymes in biology. It is found in tears, saliva and milk, and most abundantly in egg white.",
 "body": """
 <h2>A natural defence enzyme</h2>
-<p>Lysozyme is part of the innate immune system of animals and plants. It was among the first enzymes to have its three-dimensional structure solved, and it was discovered by Alexander Fleming, who later discovered penicillin. In hen egg white it makes up roughly 3.5% of the protein, which is why eggs are the commercial source.</p>
+<p>Lysozyme is part of the innate immune system of animals and plants. It was among the first enzymes to have its three-dimensional structure solved, and it was discovered by Alexander Fleming, who later discovered penicillin. Read <a href="/science/history-of-lysozyme/">the full history</a>. In hen egg white it makes up roughly 3.5% of the protein, which is why eggs are the commercial source.</p>
 
 <h2>How it kills bacteria</h2>
+[[diagram:mechanism]]
 <p>Bacteria are wrapped in peptidoglycan, a mesh of sugar chains that holds the cell together against its internal pressure. Lysozyme, also called muramidase, cuts the link between two of those sugars. In Gram-positive bacteria the mesh is on the outside, so the wall fails and the cell bursts. Gram-negative bacteria have an extra outer membrane that partly protects them.</p>
 <p>That selectivity is useful in practice. Lysozyme can remove spoilage organisms such as clostridia and lactic acid bacteria while leaving yeast fermentations alone, and dairy starter cultures tolerate it at the doses used in cheese.</p>
 

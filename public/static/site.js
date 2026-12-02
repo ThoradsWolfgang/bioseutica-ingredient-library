@@ -95,7 +95,7 @@
     ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
     var typeInput = form.querySelector('input[name="request_type"]:checked');
     var payload = {
-      request_type: typeInput ? typeInput.value : "spec_sheet",
+      request_type: typeInput ? typeInput.value : "technical_question",
       product_slug: f.product_slug.value || null,
       product_name: f.product_name.value || null,
       product_line: f.product_line.value || null,
@@ -124,24 +124,24 @@
         if (r.status === 200 && r.body.ok) {
           form.reset();
           status.className = "form-status ok";
-          status.textContent = "Request sent. Bioseutica's team will reply to " + email + ".";
-          button.textContent = "Request sent";
+          status.textContent = "Question sent. Bioseutica's team will reply to " + email + ".";
+          button.textContent = "Question sent";
           return;
         }
         var msg = r.status === 429
           ? "Too many requests from this connection. Try again in an hour, or email contact@bioseutica.com."
           : r.body && r.body.error === "invalid_email" ? "That email address wasn't accepted. Check it and try again."
-          : "Your request wasn't sent. Try again, or email contact@bioseutica.com.";
+          : "Your question wasn't sent. Try again, or email contact@bioseutica.com.";
         status.className = "form-status err";
         status.textContent = msg;
         button.disabled = false;
-        button.textContent = "Send request";
+        button.textContent = "Send question";
       })
       .catch(function () {
         status.className = "form-status err";
-        status.textContent = "Your request wasn't sent because the connection failed. Try again, or email contact@bioseutica.com.";
+        status.textContent = "Your question wasn't sent because the connection failed. Try again, or email contact@bioseutica.com.";
         button.disabled = false;
-        button.textContent = "Send request";
+        button.textContent = "Send question";
       });
   });
 })();
