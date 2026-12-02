@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "macros.html" import strip, request_form, faq_list, related_list %}
 {% block main %}
-<header class="page-hero">
+<header class="page-hero has-photo">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol>
       <li><a href="/">Home</a></li>
@@ -11,9 +11,9 @@
     <div>
       <h1>{{ p.h1 }}</h1>
       <p class="tagline">{{ p.tagline }}</p>
-      <p class="badge">Bioseutica product: <b>{{ p.name }}</b></p>
+      <p class="badge"><span class="badge-ico">{{ p.icon_svg|safe }}</span>Bioseutica product: <b>{{ p.name }}</b></p>
     </div>
-    <div class="hero-ico">{{ p.icon_svg|safe }}</div>
+    <div class="hero-photo">{{ p.photo_hero|safe }}</div>
   </div>
 </header>
 <div class="wrap">
@@ -29,12 +29,12 @@
       {{ body|safe }}
       {% if apps %}
       <h2>Where it is used</h2>
-      <ul class="related">{% for a in apps %}<li><a href="{{ a.href }}"><b>{{ a.name }}</b><span>{{ a.short }}</span></a></li>{% endfor %}</ul>
+      <ul class="mini-photo-grid">{% for a in apps %}<li><a href="{{ a.href }}"><span class="mp-img">{{ a.photo_thumb|safe }}</span><span><b>{{ a.name }}</b><span>{{ a.short }}</span></span></a></li>{% endfor %}</ul>
       {% endif %}
       {{ faq_list(p.faqs) }}
       {{ request_form(product=p) }}
       {{ related_list(related) }}
-      <p class="source-note">This page explains the science and uses of {{ p.name }}. For current specifications, technical data sheets, certificates and ordering, see the <a href="{{ p.official }}">{{ p.name }} page on bioseutica.com</a>. Last reviewed {{ reviewed }}.</p>
+      <p class="source-note">This page explains the science and uses of {{ p.name }}. For current specifications, technical data sheets, certificates and ordering, see the <a href="{{ p.official }}">{{ p.name }} page on bioseutica.com</a>. Last reviewed {{ reviewed }}. Photo via Unsplash, showing the application rather than Bioseutica's facilities.</p>
     </article>
     <aside class="aside" aria-label="At a glance">
       <div class="panel">

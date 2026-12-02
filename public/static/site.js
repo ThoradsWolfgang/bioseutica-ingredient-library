@@ -161,3 +161,79 @@
   if (pre) { sel.value = pre; }
   sync();
 })();
+
+// Egg explorer: pick a protein from the chart or the buttons to see what it does
+(function () {
+  var wrap = document.querySelector("[data-egg]");
+  if (!wrap) return;
+  var data = JSON.parse(document.getElementById("egg-data").textContent);
+  var chart = wrap.querySelector(".eggchart");
+  var card = document.getElementById("egg-detail");
+  var buttons = wrap.querySelectorAll(".egg-pick button");
+  function pick(key) {
+    var d = data[key]; if (!d) return;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-seg") === key ? "true" : "false"); });
+    chart.classList.add("picked");
+    chart.querySelectorAll(".seg").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-seg") === key); });
+    card.querySelector(".ed-name").innerHTML = '<span class="key seg-' + key + '"></span><b>' + d.name + '</b> <span class="pct">' + d.pct + ' of egg-white protein</span>';
+    card.querySelector(".ed-role").textContent = d.role;
+    var link = card.querySelector(".ed-link");
+    if (d.href) { link.hidden = false; link.href = d.href; link.textContent = d.cta; } else { link.hidden = true; }
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-seg")); }); });
+  chart.querySelectorAll(".seg").forEach(function (s) {
+    s.addEventListener("click", function () { pick(s.getAttribute("data-seg")); });
+    s.addEventListener("mouseenter", function () { pick(s.getAttribute("data-seg")); });
+  });
+
+})();
+
+// Problem finder
+(function () {
+  var root = document.querySelector("[data-finder]");
+  if (!root) return;
+  var data = JSON.parse(document.getElementById("finder-data").textContent);
+  var ans = root.querySelector(".finder-answer");
+  var chips = root.querySelectorAll("[data-problem]");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var d = data[c.getAttribute("data-problem")]; if (!d) return;
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      ans.classList.remove("swap"); void ans.offsetWidth; ans.classList.add("swap");
+      ans.querySelector(".fa-photo").innerHTML = d.photo;
+      ans.querySelector(".fa-title").textContent = d.h1;
+      ans.querySelector(".fa-brand").innerHTML = "Bioseutica product: <b></b>";
+      ans.querySelector(".fa-brand b").textContent = d.name;
+      ans.querySelector(".fa-why").textContent = d.why;
+      var links = ans.querySelectorAll(".fa-ctas a");
+      links[0].href = d.href; links[1].href = "/ask/?product=" + encodeURIComponent(d.slug);
+      if (window.matchMedia("(max-width: 860px)").matches) ans.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+})();
+
+// Lysozyme mechanism: play the reaction step by step
+(function () {
+  document.querySelectorAll(".diagram.mech").forEach(function (fig) {
+    var controls = fig.querySelector(".mech-controls");
+    if (!controls) return;
+    controls.hidden = false;
+    var steps = fig.querySelectorAll("[data-go]");
+    var play = fig.querySelector("[data-play]");
+    var timer = null;
+    function go(n) {
+      fig.setAttribute("data-step", String(n));
+      steps.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-go") === String(n) ? "true" : "false"); });
+    }
+    steps.forEach(function (b) { b.addEventListener("click", function () { clearInterval(timer); timer = null; play.textContent = "Play the reaction"; go(+b.getAttribute("data-go")); }); });
+    play.addEventListener("click", function () {
+      if (timer) { clearInterval(timer); timer = null; go(0); play.textContent = "Play the reaction"; return; }
+      var n = 1; go(n); play.textContent = "Stop";
+      timer = setInterval(function () {
+        n += 1;
+        if (n > 3) { clearInterval(timer); timer = null; play.textContent = "Play again"; setTimeout(function () { if (!timer) go(0); }, 2200); return; }
+        go(n);
+      }, 2200);
+    });
+  });
+})();

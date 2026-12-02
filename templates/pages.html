@@ -2,6 +2,23 @@
 {% extends "base.html" %}
 {% from "macros.html" import request_form, faq_list, product_list %}
 {% block main %}
+{% if hero_photo %}
+<header class="photo-hero">
+  <div class="ph-img">{{ hero_photo|safe }}</div>
+  <div class="wrap">
+    {% if crumbs %}
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      {% for name, href in crumbs %}{% if href %}<li><a href="{{ href }}">{{ name }}</a></li>{% else %}<li aria-current="page">{{ name }}</li>{% endif %}{% endfor %}
+    </ol></nav>
+    {% endif %}
+    <div class="ph-copy">
+      {% if hero_icon %}<span class="ph-ico">{{ hero_icon|safe }}</span>{% endif %}
+      <h1>{{ heading }}</h1>
+      {% if tagline %}<p class="tagline">{{ tagline }}</p>{% endif %}
+    </div>
+  </div>
+</header>
+{% else %}
 <header class="page-hero">
   <div class="wrap">
     {% if crumbs %}
@@ -16,28 +33,27 @@
     {% if hero_icon %}<div class="hero-ico">{{ hero_icon|safe }}</div>{% endif %}
   </div>
 </header>
+{% endif %}
 <div class="wrap">
   {% if kind == 'products_index' %}
     <div class="families" style="padding-top:48px">
       {% for fam in families %}
       <div class="family" id="{{ fam.key }}">
-        <div><h3>{{ fam.name }}</h3><p>{{ fam.blurb }}</p></div>
+        <div><div class="fam-photo">{{ fam.photo|safe }}</div><h3>{{ fam.name }}</h3><p>{{ fam.blurb }}</p></div>
         {{ product_list(fam.products) }}
       </div>
       {% endfor %}
     </div>
 
   {% elif kind == 'applications_index' %}
-    <div class="app-index" style="padding-top:48px">
-      <ul class="app-grid">
-        {% for a in applications %}<li><a class="app-tile" href="{{ a.href }}"><span class="ico">{{ a.icon_svg|safe }}</span><span><h3>{{ a.name }}</h3><p>{{ a.lede }}</p><p class="prods">{{ a.prod_names }}</p></span></a></li>
-        {% endfor %}
-      </ul>
-    </div>
+    <ul class="photo-grid wide" style="padding-top:48px">
+      {% for a in applications %}<li><a class="photo-card" href="{{ a.href }}"><span class="pc-img">{{ a.photo_card|safe }}</span><span class="pc-body"><span class="pc-ico">{{ a.icon_svg|safe }}</span><span class="pc-t">{{ a.name }}</span><span class="pc-d">{{ a.lede }}</span><span class="pc-p">{{ a.prod_names }}</span></span></a></li>
+      {% endfor %}
+    </ul>
 
   {% elif kind == 'science_index' %}
-    <ul class="sci-list" style="padding-top:48px">
-      {% for g in science %}<li{% if loop.first %} class="lead"{% endif %}><a href="{{ g.href }}"><span class="ico">{{ g.icon_svg|safe }}</span><h3>{{ g.name }}</h3><p>{{ g.lede }}</p></a></li>
+    <ul class="sci-cards" style="padding-top:48px">
+      {% for g in science %}<li><a href="{{ g.href }}"><span class="sc-img">{{ g.photo_card|safe }}</span><span class="sc-body"><span class="sc-t">{{ g.name }}</span><span class="sc-d">{{ g.lede }}</span></span></a></li>
       {% endfor %}
     </ul>
 

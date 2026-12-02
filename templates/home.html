@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% from "macros.html" import product_list %}
 {% block main %}
 <section class="band-dark hero">
   <div class="wrap">
@@ -7,29 +6,61 @@
       <h1>The proteins inside an egg white, and what they do</h1>
       <p class="intro">Egg white contains an enzyme that breaks open bacteria, a protein that locks away iron, and one that binds a vitamin more tightly than almost anything in nature. This is the science of those proteins and of the enzymes that work alongside them, and how food, feed and pharmaceutical companies use them.</p>
       <div class="ctas">
-        <a class="btn yolk" href="/applications/">Explore applications</a>
+        <a class="btn yolk" href="#finder">Find an ingredient</a>
         <a class="btn light" href="/science/what-is-lysozyme/">How lysozyme works</a>
       </div>
       <p class="publisher">Published by Bioseutica, a protein and enzyme maker whose roots go back to 1947.</p>
     </div>
-    <div class="hero-art">
+    <div class="hero-art egg-explorer" data-egg>
       {{ egg_chart|safe }}
-      <ul class="legend">
-        {% for f in fractions %}<li><span class="key seg-{{ f.key }}"></span>{% if f.href %}<a href="{{ f.href }}">{{ f.name }}</a>{% else %}{{ f.name }}{% endif %} <span class="pct">{{ f.pct_label }}</span></li>
+      <div class="egg-detail" id="egg-detail" aria-live="polite">
+        <p class="ed-name"><span class="key seg-lysozyme"></span><b>Lysozyme</b> <span class="pct">3.5% of egg-white protein</span></p>
+        <p class="ed-role">{{ egg_roles['lysozyme'] }}</p>
+        <a class="ed-link" href="{{ by_slug['lysozyme'].href }}">Explore lysozyme</a>
+      </div>
+      <div class="legend egg-pick" role="group" aria-label="Choose a protein">
+        {% for f in fractions %}<button type="button" data-seg="{{ f.key }}" aria-pressed="{{ 'true' if f.key == 'lysozyme' else 'false' }}"><span class="key seg-{{ f.key }}"></span>{{ f.name }} <span class="pct">{{ f.pct_label }}</span></button>
         {% endfor %}
-      </ul>
+      </div>
+      <script type="application/json" id="egg-data">{{ egg_json|safe }}</script>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section finder-section" id="finder">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>What are you working on?</h2><p>Pick the problem closest to yours. We'll point you to the protein or enzyme that solves it, and explain why.</p></div>
+    </div>
+    <div class="finder" data-finder>
+      <div class="finder-chips" role="group" aria-label="Problems">
+        {% for p in problems %}<button type="button" data-problem="{{ p.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ p.q }}</button>
+        {% endfor %}
+      </div>
+      <div class="finder-answer" aria-live="polite">
+        {% set p = problems[0] %}
+        <div class="fa-photo">{{ p.photo|safe }}</div>
+        <div class="fa-body">
+          <p class="fa-label">Try this</p>
+          <h3 class="fa-title">{{ p.h1 }}</h3>
+          <p class="fa-brand">Bioseutica product: <b>{{ p.name }}</b></p>
+          <p class="fa-why">{{ p.why }}</p>
+          <div class="fa-ctas"><a class="btn" href="{{ p.href }}">Read the science</a><a class="btn ghost" href="/ask/?product={{ p.slug }}">Ask a specialist</a></div>
+        </div>
+      </div>
+      <script type="application/json" id="finder-data">{{ finder_json|safe }}</script>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
       <div><h2>Applications</h2><p>Where these proteins and enzymes are used, and the problem each one solves.</p></div>
       <a class="more" href="/applications/">All applications</a>
     </div>
-    <ul class="app-grid">
-      {% for a in applications %}<li><a class="app-tile" href="{{ a.href }}"><span class="ico">{{ a.icon_svg|safe }}</span><h3>{{ a.name }}</h3><p>{{ a.short }}</p></a></li>
+    <ul class="photo-grid">
+      {% for a in applications %}<li><a class="photo-card" href="{{ a.href }}"><span class="pc-img">{{ a.photo_card|safe }}</span><span class="pc-body"><span class="pc-ico">{{ a.icon_svg|safe }}</span><span class="pc-t">{{ a.name }}</span><span class="pc-d">{{ a.short }}</span></span></a></li>
       {% endfor %}
     </ul>
   </div>
@@ -56,16 +87,20 @@
     <div class="fam-cards">
       {% for fam in families %}
       <div class="fam-card">
-        <h3><a href="/products/#{{ fam.key }}">{{ fam.name }}</a></h3>
-        <p>{{ fam.blurb }}</p>
-        <ul>{% for p in fam.products %}<li><a href="{{ p.href }}">{{ p.icon_svg|safe }}{{ p.h1 }}</a></li>{% endfor %}</ul>
+        <div class="fc-img">{{ fam.photo|safe }}</div>
+        <div class="fc-body">
+          <h3><a href="/products/#{{ fam.key }}">{{ fam.name }}</a></h3>
+          <p>{{ fam.blurb }}</p>
+          <ul>{% for p in fam.products %}<li><a href="{{ p.href }}">{{ p.icon_svg|safe }}{{ p.h1 }}</a></li>{% endfor %}</ul>
+        </div>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section band-dark">
+<section class="section band-dark history-band">
+  <div class="hb-photo" aria-hidden="true">{{ history_photo|safe }}</div>
   <div class="wrap">
     <div class="section-head">
       <div><h2>A century of lysozyme</h2><p>Found in a scientist's runny nose, it became the first enzyme ever seen in three dimensions.</p></div>
@@ -88,8 +123,8 @@
       <div><h2>Science</h2><p>Longer reads on how these proteins work.</p></div>
       <a class="more" href="/science/">All science</a>
     </div>
-    <ul class="sci-list">
-      {% for g in science %}<li{% if loop.first %} class="lead"{% endif %}><a href="{{ g.href }}"><span class="ico">{{ g.icon_svg|safe }}</span><h3>{{ g.name }}</h3><p>{{ g.lede }}</p></a></li>
+    <ul class="sci-cards">
+      {% for g in science %}<li><a href="{{ g.href }}"><span class="sc-img">{{ g.photo_card|safe }}</span><span class="sc-body"><span class="sc-t">{{ g.name }}</span><span class="sc-d">{{ g.lede }}</span></span></a></li>
       {% endfor %}
     </ul>
   </div>

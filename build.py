@@ -22,6 +22,8 @@ from content.science import SCIENCE_EXTRA
 from content.seo import TITLES, DESCRIPTIONS
 from content.positioning import PRODUCT_POS, APP_POS, FAMILY_POS
 import illustrations as ill
+import photos as ph
+from content.engage import EGG_ROLES, PROBLEMS
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
@@ -79,6 +81,9 @@ for p in products:
              href=f"/products/{pos['url']}/", icon_svg=ill.icon(pos["icon"]))
     p["description"] = DESCRIPTIONS.get(p["slug"], p["description"])
     assert len(p["title"]) <= 60, (p["slug"], len(p["title"]))
+    pk = ph.PRODUCT_PHOTOS[p["slug"]]
+    p["photo_hero"] = ph.img(pk, (4, 3), "(max-width: 700px) 100vw, 420px", eager=True)
+    p["photo_finder"] = ph.img(pk, (4, 3), "(max-width: 800px) 100vw, 440px")
 for f in FRACTIONS:
     f["href"] = by_slug[f["slug"]]["href"] if f["slug"] else None
 
@@ -90,6 +95,10 @@ for a in APPLICATIONS:
     a["title"] = TITLES.get(a["slug"], a["title"])
     a["description"] = DESCRIPTIONS.get(a["slug"], a["description"])
     a["prod_names"] = ", ".join(by_slug[s]["h1"] for s in a["products"])
+    pk = ph.APP_PHOTOS[a["slug"]]
+    a["photo_card"] = ph.img(pk, (4, 3), "(max-width: 640px) 50vw, (max-width: 1080px) 33vw, 240px", alt="")
+    a["photo_thumb"] = ph.img(pk, (1, 1), "72px", widths=(160, 320), alt="")
+    a["photo_hero"] = ph.img(pk, (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400))
 
 science = {g["slug"]: g for g in GUIDES + SCIENCE_EXTRA}
 science = [science[s] for s in SCIENCE_ORDER]
@@ -98,6 +107,9 @@ for g in science:
     g["icon_svg"] = ill.icon(g.get("icon") or SCIENCE_ICONS[g["slug"]])
     g["title"] = SCIENCE_TITLES.get(g["slug"]) or TITLES.get(g["slug"], g["title"])
     g["description"] = DESCRIPTIONS.get(g["slug"], g["description"])
+    pk = ph.SCIENCE_PHOTOS[g["slug"]]
+    g["photo_card"] = ph.img(pk, (16, 10), "(max-width: 600px) 100vw, 380px", alt="")
+    g["photo_hero"] = ph.img(pk, (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400))
 
 for p in products:
     for s in p["related"]:
@@ -108,7 +120,8 @@ for p in products:
 families = []
 for k in FAMILY_ORDER:
     fp = FAMILY_POS[k]
-    families.append({"key": k, "name": fp["name"], "blurb": fp["blurb"], "products": [p for p in products if p["family"] == k]})
+    families.append({"key": k, "name": fp["name"], "blurb": fp["blurb"], "products": [p for p in products if p["family"] == k],
+                     "photo": ph.img(ph.FAMILY_PHOTOS[k], (16, 9), "(max-width: 640px) 100vw, 300px", alt="")})
 FAMILY_NAME = {f["key"]: f["name"] for f in families}
 
 DIAGRAMS = {
@@ -176,6 +189,19 @@ if OUT.exists():
 OUT.mkdir()
 shutil.copytree(ROOT / "static", OUT / "static")
 
+def safe_json(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+egg_json = safe_json({f["key"]: {"name": f["name"], "pct": f["pct_label"], "role": EGG_ROLES[f["key"]],
+                                 "href": f["href"], "cta": f"Explore {f['name'].lower()}" if f["href"] else ""} for f in FRACTIONS})
+problems = []
+for pid, q, slug, why in PROBLEMS:
+    pr = by_slug[slug]
+    problems.append({"id": pid, "q": q, "slug": slug, "h1": pr["h1"], "name": pr["name"], "why": why,
+                     "href": pr["href"], "photo": pr["photo_finder"]})
+finder_json = safe_json({p["id"]: p for p in problems})
+
 website_ld = {"@type": "WebSite", "@id": BASE + "/#site", "name": SITE, "url": BASE + "/",
               "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}
 
@@ -183,11 +209,13 @@ write("/", "home.html", 1.0, section="home",
       page_title="Egg White Science: lysozyme, egg proteins and enzymes",
       description="The science of egg-white proteins and enzymes: how lysozyme, ovotransferrin, avidin and trypsin work, and how food, feed and pharma companies use them.",
       egg_chart=ill.egg_chart(FRACTIONS), mechanism=DIAGRAMS["mechanism"],
+      egg_roles=EGG_ROLES, egg_json=egg_json, problems=problems, finder_json=finder_json,
+      history_photo=ph.img("antique_scope", (4, 3), "(max-width: 860px) 100vw, 50vw", alt=""),
       jsonld=[ld(ORG), ld(website_ld)])
 
 write("/products/", "pages.html", 0.9, section="products", kind="products_index",
       heading="Products", tagline="Every ingredient, explained by what it is and what it does. Each page links to Bioseutica for specifications and ordering.",
-      crumbs=[("Home", "/"), ("Products", None)], hero_icon=ill.icon("egg"),
+      crumbs=[("Home", "/"), ("Products", None)], hero_icon=ill.icon("egg"), hero_photo=ph.img("eggshell", (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400)),
       page_title=full_title("Egg-white proteins, lysozyme and enzymes explained"),
       description="Lysozyme for cheese, wine, beer and feed; ovotransferrin, ovalbumin, ovomucoid and avidin; NA2R®; trypsin, pancreatin and PLA2. What each is and does.",
       jsonld=[ld(breadcrumb([("Home", "/"), ("Products", "/products/")]))])
@@ -208,7 +236,7 @@ for p in products:
 
 write("/applications/", "pages.html", 0.9, section="applications", kind="applications_index",
       heading="Applications", tagline="What each protein and enzyme does in brewing, winemaking, cheese, food, feed, supplements, the lab and medicine.",
-      crumbs=[("Home", "/"), ("Applications", None)], hero_icon=ill.icon("food"),
+      crumbs=[("Home", "/"), ("Applications", None)], hero_icon=ill.icon("food"), hero_photo=ph.img("cheese_shelves", (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400)),
       page_title=full_title("Applications of egg-white proteins and enzymes"),
       description="How lysozyme, egg-white proteins and enzymes are used in brewing, wine, cheese, food, animal nutrition, supplements, cell culture, diagnostics and pharma.",
       jsonld=[ld(breadcrumb([("Home", "/"), ("Applications", "/applications/")]))])
@@ -216,14 +244,14 @@ for a in APPLICATIONS:
     crumbs = [("Home", "/"), ("Applications", "/applications/"), (a["name"], a["href"])]
     write(a["href"], "pages.html", 0.8, section="applications", kind="application",
           heading=a["name"], tagline=a["lede"], body=render_body(a["body"]), faqs=a["faqs"],
-          page_products=[by_slug[s] for s in a["products"]], show_form=True, hero_icon=a["icon_svg"],
+          page_products=[by_slug[s] for s in a["products"]], show_form=True, hero_icon=a["icon_svg"], hero_photo=a["photo_hero"],
           official=a["official"], official_intro="Bioseutica's view of this market:", official_label=f"{a['name']} on bioseutica.com",
           crumbs=crumbs[:-1] + [(a["name"], None)], page_title=full_title(a["title"]), description=a["description"],
           jsonld=[ld(breadcrumb(crumbs)), ld(faq_ld(a["faqs"]))])
 
 write("/science/", "pages.html", 0.8, section="science", kind="science_index",
       heading="Science", tagline="How egg-white proteins and enzymes work, where they came from and how they are regulated.",
-      crumbs=[("Home", "/"), ("Science", None)], hero_icon=ill.icon("lysozyme"),
+      crumbs=[("Home", "/"), ("Science", None)], hero_icon=ill.icon("lysozyme"), hero_photo=ph.img("microscope", (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400)),
       page_title=full_title("The science of lysozyme and egg-white proteins"),
       description="Explainers on lysozyme's history and mechanism, the proteins in egg white, ovotransferrin vs. lactoferrin, trypsin grades and lysozyme regulation.",
       jsonld=[ld(breadcrumb([("Home", "/"), ("Science", "/science/")]))])
@@ -234,14 +262,14 @@ for g in science:
                "mainEntityOfPage": BASE + g["href"], "inLanguage": "en"}
     write(g["href"], "pages.html", 0.8, section="history" if g["slug"] == "history-of-lysozyme" else "science", kind="science",
           heading=g["name"], tagline=g["lede"], body=render_body(g["body"]), faqs=g["faqs"],
-          page_products=[by_slug[s] for s in g["products"]], hero_icon=g["icon_svg"],
+          page_products=[by_slug[s] for s in g["products"]], hero_icon=g["icon_svg"], hero_photo=g["photo_hero"],
           crumbs=crumbs[:-1] + [(g["name"], None)], og_type="article",
           page_title=full_title(g["title"]), description=g["description"],
           jsonld=[ld(article), ld(breadcrumb(crumbs)), ld(faq_ld(g["faqs"]))])
 
 ABOUT = render_body((ROOT / "content" / "about.html").read_text(encoding="utf-8"))
 write("/about/", "pages.html", 0.5, section="about", kind="about", heading="About Egg White Science",
-      tagline="Who publishes this site, and the company behind the proteins.", body=ABOUT, hero_icon=ill.icon("history"),
+      tagline="Who publishes this site, and the company behind the proteins.", body=ABOUT, hero_icon=ill.icon("history"), hero_photo=ph.img("egg_cracked", (16, 7), "100vw", eager=True, widths=(800, 1200, 1800, 2400)),
       crumbs=[("Home", "/"), ("About", None)],
       official="https://www.bioseutica.com/the-group/about-us", official_intro="More about the group:", official_label="Bioseutica on bioseutica.com",
       page_title=full_title("About Egg White Science and Bioseutica"),

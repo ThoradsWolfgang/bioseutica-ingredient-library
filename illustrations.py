@@ -52,7 +52,7 @@ def egg_chart(fractions, size=440, dark=True, animate=True):
         length = share / 100.0 * circ
         dash = max(length - gap, 1.5)
         segs.append(
-            f'<circle class="seg seg-{f["key"]}" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{tones[f["key"]]}" '
+            f'<circle class="seg seg-{f["key"]}" data-seg="{f["key"]}" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{tones[f["key"]]}" '
             f'stroke-width="46" stroke-dasharray="{dash:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}" '
             f'transform="rotate(-90 {cx} {cy})" style="--d:{i * 0.12:.2f}s"/>')
         mid = (offset + length / 2) / circ * 2 * math.pi - math.pi / 2
@@ -93,37 +93,37 @@ def _chain(x, y, n, cut_at=None):
 
 
 def mechanism():
-    p1 = f'''<g transform="translate(20 20)">
+    p1 = f'''<g class="mstep" data-s="1" transform="translate(20 20)">
   <rect x="10" y="40" width="230" height="130" rx="65" class="cell"/>
   {_chain(40, 40, 9)}{_chain(40, 170, 9)}
   <path d="M51 47v20M95 47v20M139 47v20M183 47v20M51 163v-20M95 163v-20M139 163v-20M183 163v-20" class="xlink"/>
   <circle cx="125" cy="105" r="22" class="dna"/>
 </g>'''
-    p2 = f'''<g transform="translate(320 20)">
+    p2 = f'''<g class="mstep" data-s="2" transform="translate(320 20)">
   <rect x="10" y="40" width="230" height="130" rx="65" class="cell"/>
   {_chain(40, 40, 9, cut_at=4)}{_chain(40, 170, 9)}
   <path d="M51 47v20M139 47v20M183 47v20M51 163v-20M95 163v-20M139 163v-20M183 163v-20" class="xlink"/>
-  <path d="M96 -2c-14 0-24 10-24 22 0 7 4 12 9 15l6-10c4 5 9 6 14 2l5 9c8-3 13-10 13-17 0-12-10-21-23-21z" class="enz"/>
+  <g class="enz-g"><path d="M96 -2c-14 0-24 10-24 22 0 7 4 12 9 15l6-10c4 5 9 6 14 2l5 9c8-3 13-10 13-17 0-12-10-21-23-21z" class="enz"/></g>
   <text x="138" y="12" class="lbl">lysozyme</text>
   <circle cx="125" cy="105" r="22" class="dna"/>
 </g>'''
-    p3 = f'''<g transform="translate(620 20)">
+    p3 = f'''<g class="mstep" data-s="3" transform="translate(620 20)">
   <path d="M75 40h75c36 0 65 29 65 65s-29 65-65 65H75c-36 0-65-29-65-65 0-20 9-38 23-50" class="cell"/>
   <path d="M33 55l12-14" class="cut"/>
   <circle cx="125" cy="105" r="22" class="dna"/>
-  <circle cx="30" cy="30" r="5" class="spill"/><circle cx="12" cy="52" r="4" class="spill"/><circle cx="48" cy="14" r="3.5" class="spill"/><circle cx="6" cy="20" r="3" class="spill"/>
+  <g class="spill-g"><circle cx="30" cy="30" r="5" class="spill"/><circle cx="12" cy="52" r="4" class="spill"/><circle cx="48" cy="14" r="3.5" class="spill"/><circle cx="6" cy="20" r="3" class="spill"/></g>
 </g>'''
     cap = '''<g class="caps">
-  <text x="145" y="228" text-anchor="middle"><tspan class="n">1</tspan> An intact cell wall</text>
-  <text x="445" y="228" text-anchor="middle"><tspan class="n">2</tspan> Lysozyme cuts the chain</text>
-  <text x="745" y="228" text-anchor="middle"><tspan class="n">3</tspan> The wall bursts</text>
+  <text class="mcap" data-s="1" x="145" y="228" text-anchor="middle"><tspan class="n">1</tspan> An intact cell wall</text>
+  <text class="mcap" data-s="2" x="445" y="228" text-anchor="middle"><tspan class="n">2</tspan> Lysozyme cuts the chain</text>
+  <text class="mcap" data-s="3" x="745" y="228" text-anchor="middle"><tspan class="n">3</tspan> The wall bursts</text>
 </g>'''
     legend = '''<g class="legend-g" transform="translate(250 266)">
   <rect x="0" y="-10" width="14" height="14" rx="4" class="nag"/><text x="22" y="2">NAG sugar</text>
   <rect x="120" y="-10" width="14" height="14" rx="4" class="nam"/><text x="142" y="2">NAM sugar</text>
   <path d="M245 -3h20" class="xlink"/><text x="272" y="2">peptide cross-link</text>
 </g>'''
-    return f'''<figure class="diagram"><svg viewBox="0 0 900 280" role="img" aria-labelledby="mech-t">
+    return f'''<figure class="diagram mech" data-step="0"><div class="mech-controls" hidden><button type="button" class="btn small play" data-play>Play the reaction</button><span class="mech-steps" role="group" aria-label="Steps"><button type="button" data-go="1" aria-pressed="false">1</button><button type="button" data-go="2" aria-pressed="false">2</button><button type="button" data-go="3" aria-pressed="false">3</button></span></div><svg viewBox="0 0 900 280" role="img" aria-labelledby="mech-t">
 <title id="mech-t">How lysozyme kills a Gram-positive bacterium: it cuts the bond between NAM and NAG sugars in peptidoglycan, the wall weakens, and the cell bursts.</title>
 {p1}{p2}{p3}{cap}{legend}</svg>
 <figcaption>Lysozyme (muramidase) hydrolyses the bond between N-acetylmuramic acid (NAM) and N-acetylglucosamine (NAG) in the peptidoglycan wall of Gram-positive bacteria.</figcaption></figure>'''
