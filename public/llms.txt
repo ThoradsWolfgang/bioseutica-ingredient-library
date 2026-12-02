@@ -1,0 +1,55 @@
+# Bioseutica Ingredient Library
+
+> Reference pages for the Bioseutica group's ingredients: egg-white lysozyme products (cheese, wine, beer, feed, pharma), egg-white proteins (ovotransferrin, ovalbumin, ovomucoid, avidin), the NA2R® nootropic, porcine trypsin grades, pancreatin, phospholipase A2 and AQUATRYP™. Published by Bioseutica BV, Zeewolde, the Netherlands. B2B only.
+
+Official product pages are on https://www.bioseutica.com. Each page below summarizes specifications, applications, regulatory status and buyer FAQs.
+
+## Products
+- [Lysozyme hydrochloride](https://bioseuticaingredients.com/products/lysozyme/): The egg-white enzyme behind every product in Bioseutica's lysozyme range.
+- [LYSOLAC®](https://bioseuticaingredients.com/products/lysolac/): Lysozyme that stops late blowing in hard and semi-hard cheese, used by cheesemakers for more than 30 years.
+- [LYSOVIN™](https://bioseuticaingredients.com/products/lysovin/): Lysozyme that gives winemakers control over lactic acid bacteria and malolactic fermentation with less SO₂.
+- [LYSOBIER®](https://bioseuticaingredients.com/products/lysobier/): Lysozyme for brewers who don't pasteurize or sterile-filter.
+- [inovapure®](https://bioseuticaingredients.com/products/inovapure/): Purified feed-grade lysozyme for antibiotic-free livestock production and pet food.
+- [Entegard®](https://bioseuticaingredients.com/products/entegard/): Lysozyme feed additives for poultry, swine and fish raised without antibiotics.
+- [API Lysozyme](https://bioseuticaingredients.com/products/api-lysozyme/): Bioseutica's highest-purity lysozyme, made under cGMP for use as an active pharmaceutical ingredient.
+- [Ovotransferrin](https://bioseuticaingredients.com/products/ovotransferrin/): An iron-binding egg-white protein that does much of what lactoferrin does, at a lower cost.
+- [Ovalbumin](https://bioseuticaingredients.com/products/ovalbumin/): The most abundant egg-white protein, supplied crystalline at 90% purity or higher.
+- [Ovomucoid](https://bioseuticaingredients.com/products/ovomucoid/): A heat- and acid-stable egg-white trypsin inhibitor, used to stop trypsin without serum.
+- [Avidin](https://bioseuticaingredients.com/products/avidin/): The egg-white protein that binds biotin with one of the strongest non-covalent bonds in biology.
+- [AFFIAVIDIN](https://bioseuticaingredients.com/products/affiavidin/): Chemically modified avidin, supplied as a stable liquid that is ready to use.
+- [NA2R®](https://bioseuticaingredients.com/products/na2r/): A clinically studied, egg-derived nootropic that helps tryptophan reach the brain.
+- [LysOHT®](https://bioseuticaingredients.com/products/lysoht/): A heat-treated lysozyme that adds antiviral activity in cell studies to lysozyme's antibacterial action.
+- [LYSOGUARD Acnegel®](https://bioseuticaingredients.com/products/lysoguard-acnegel/): A finished anti-blemish gel built on two egg-white proteins, available to brands and private-label partners.
+- [LYSOGUARD Immune®](https://bioseuticaingredients.com/products/lysoguard-immune/): Egg-white lysozyme with zinc, offered as a finished formula and as an ingredient.
+- [Trypsin](https://bioseuticaingredients.com/products/trypsin/): Six grades of porcine trypsin, from mass-spec purity to food-grade pancreatin.
+- [TRYPSIN I](https://bioseuticaingredients.com/products/trypsin-i/): The highest-purity, most concentrated trypsin in the range, conforming to USP and EP.
+- [TRYPSIN II](https://bioseuticaingredients.com/products/trypsin-ii/): Low endotoxin and reduced chymotrypsin, for cell culture and for food hydrolysis without off-flavours.
+- [TRYPSIN IV](https://bioseuticaingredients.com/products/trypsin-iv/): Low-endotoxin trypsin powder for vaccine production, which can be standardized to your target activity.
+- [TRYPSIN 1:250](https://bioseuticaingredients.com/products/trypsin-1-250/): The classic cell-dissociation trypsin, standardized to 250 USP units per milligram.
+- [TRYPSIN VI](https://bioseuticaingredients.com/products/trypsin-vi/): High trypsin and high chymotrypsin in one preparation, for food and nutraceutical processing.
+- [TRYPSIN SE (Pancreatin)](https://bioseuticaingredients.com/products/trypsin-se-pancreatin/): The full set of pancreatic enzymes, for digestion that works like the pancreas.
+- [Phospholipase A2 (PLA2)](https://bioseuticaingredients.com/products/phospholipase-a2/): Turns egg-yolk lecithin into a stronger, heat-stable emulsifier.
+- [AQUATRYP™](https://bioseuticaingredients.com/products/aquatryp/): A ready-to-use, non-mammalian trypsin reagent that detaches cells at room temperature.
+- [AMCIPATRICIN](https://bioseuticaingredients.com/products/amcipatricin/): A water-soluble polyene antifungal in advanced development, open to partners.
+
+## Applications
+- [Brewing](https://bioseuticaingredients.com/applications/brewing/): Lactic acid bacteria are the most common cause of beer spoilage. Lysozyme protects beer that isn't pasteurized or sterile-filtered, and it leaves the yeast alone.
+- [Winemaking](https://bioseuticaingredients.com/applications/winemaking/): Lysozyme gives winemakers control over when lactic acid bacteria work and when they stop, with less reliance on sulfites.
+- [Cheesemaking and dairy](https://bioseuticaingredients.com/applications/cheesemaking/): Late blowing can ruin months of ripening. Lysozyme in the milk prevents it, and pancreatic enzymes help with texture and yield.
+- [Food preservation and processing](https://bioseuticaingredients.com/applications/food-preservation/): Two egg-white proteins that keep food fresher, and pancreatic enzymes that change how ingredients behave.
+- [Animal health and nutrition](https://bioseuticaingredients.com/applications/animal-nutrition/): When antibiotics come out of the program, lysozyme is one of the tools nutritionists use to keep gut health on track.
+- [Supplements and nootropics](https://bioseuticaingredients.com/applications/supplements-nootropics/): Ingredients with clinical or long-standing use that let supplement brands stand out from formulas built on the usual stacks.
+- [Cell culture and bioprocessing](https://bioseuticaingredients.com/applications/cell-culture/): Detach cells, stop the trypsin and move on, with documented, low-endotoxin reagents.
+- [Diagnostics and research reagents](https://bioseuticaingredients.com/applications/diagnostics-research/): Reference proteins and binding systems that labs have relied on for decades, with documentation from the manufacturer.
+- [Pharmaceuticals and medical devices](https://bioseuticaingredients.com/applications/pharmaceuticals/): Actives and partnering opportunities for drug and device developers.
+- [Personal care and dermocosmetics](https://bioseuticaingredients.com/applications/personal-care/): Natural antimicrobial proteins for formulators who want a short, recognizable ingredient list.
+
+## Guides
+- [What is lysozyme?](https://bioseuticaingredients.com/guides/what-is-lysozyme/): Lysozyme is one of the best-understood enzymes in biology. It is found in tears, saliva and milk, and most abundantly in egg white.
+- [Ovotransferrin vs. lactoferrin](https://bioseuticaingredients.com/guides/ovotransferrin-vs-lactoferrin/): Lactoferrin is in demand and expensive. Ovotransferrin, its egg-white relative, does much of the same work at a lower cost.
+- [Choosing a trypsin grade](https://bioseuticaingredients.com/guides/trypsin-grades-compared/): Trypsin grades differ in three ways that matter: how pure the trypsin is, how much chymotrypsin comes with it, and how much endotoxin it carries.
+- [Lysozyme regulatory status by market](https://bioseuticaingredients.com/guides/lysozyme-regulatory-status/): A reference for regulatory and QA teams. Always confirm current rules for your product category and market before launch.
+
+## Contact
+- [Request a spec sheet, sample or quote](https://bioseuticaingredients.com/request/)
+- Email: contact@bioseutica.com

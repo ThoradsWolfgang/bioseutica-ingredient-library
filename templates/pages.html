@@ -1,0 +1,54 @@
+{# Generic page shell used by index, application, guide, about, request, privacy and 404 pages #}
+{% extends "base.html" %}
+{% from "macros.html" import request_form, faq_list, related_list %}
+{% block main %}
+<div class="wrap">
+  {% if crumbs %}
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+    {% for name, href in crumbs %}{% if href %}<li><a href="{{ href }}">{{ name }}</a></li>{% else %}<li aria-current="page">{{ name }}</li>{% endif %}{% endfor %}
+  </ol></nav>
+  {% endif %}
+  <header class="page-head">
+    <h1>{{ heading }}</h1>
+    {% if tagline %}<p class="tagline">{{ tagline }}</p>{% endif %}
+  </header>
+
+  {% if kind == 'products_index' %}
+    <div style="padding-top:24px">{% include "catalog_table.html" %}</div>
+
+  {% elif kind == 'applications_index' or kind == 'guides_index' %}
+    <ul class="index" style="margin-top:24px">
+      {% for item in items %}<li><a class="t" href="{{ item.href }}">{{ item.name }}</a><p>{{ item.lede }}</p>{% if item.prods %}<p class="prods">{{ item.prods }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <div class="layout{% if not (page_products and kind in ['application', 'guide']) %} single{% endif %}">
+      <article class="prose">
+        {% if lede %}<p class="lede">{{ lede|safe }}</p>{% endif %}
+        {{ body|safe }}
+        {% if page_products %}
+        <h2>{{ products_heading|default('Ingredients for this application') }}</h2>
+        <table class="spec">
+          <thead><tr><th scope="col">Ingredient</th><th scope="col">What it does here</th></tr></thead>
+          <tbody>{% for p in page_products %}<tr><th scope="row"><a href="/products/{{ p.slug }}/">{{ p.name }}</a></th><td>{{ p.tagline }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% endif %}
+        {{ faq_list(faqs or []) }}
+        {% if show_form %}{{ request_form(products=all_products, heading=form_heading|default('Request a spec sheet, sample or quote')) }}{% endif %}
+        {% if official %}<p class="source-note">More from Bioseutica: <a href="{{ official }}">{{ official_label }}</a>. Last reviewed {{ reviewed }}.</p>{% endif %}
+      </article>
+      {% if page_products and kind in ['application', 'guide'] %}
+      <aside class="facts" aria-labelledby="aside-h">
+        <h2 id="aside-h">{{ 'In this guide' if kind == 'guide' else 'Ingredients for ' ~ heading|lower }}</h2>
+        <ul class="plist">
+          {% for p in page_products %}<li><a href="/products/{{ p.slug }}/">{{ p.name }}</a><span>{{ p.source_short }}</span></li>
+          {% endfor %}
+        </ul>
+        <a class="btn" href="{{ '#request' if show_form else '/request/' }}">Request documents</a>
+      </aside>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

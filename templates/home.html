@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "macros.html" import strip %}
+{% block main %}
+<div class="wrap">
+  <section class="hero">
+    <h1>Egg-white proteins and enzymes, documented for formulators</h1>
+    <p class="intro">Bioseutica separates hen egg white into its individual proteins and extracts enzymes from porcine pancreas. This library covers each of its ingredients: what it does, the numbers behind it, and where it is permitted.</p>
+  </section>
+
+  <section class="albumen" data-strip aria-labelledby="albumen-h">
+    <h2 id="albumen-h">What hen egg-white protein is made of</h2>
+    <p class="sub">Approximate share of total egg-white protein. Each coloured band is a protein Bioseutica isolates. Select one to see its products.</p>
+    {{ strip(fractions, labels=True) }}
+    <ul class="legend">
+      {% for f in fractions %}
+      <li{% if f.slug %} data-seg="{{ f.key }}"{% endif %}>
+        <span class="key seg-{{ f.key }}{% if not f.slug %} other{% endif %}" aria-hidden="true"></span>
+        <span>{% if f.slug %}<a href="/products/{{ f.slug }}/"><b>{{ f.name }}</b></a>{% else %}<b>{{ f.name }}</b>{% endif %} <span class="pct">{{ f.pct_label }}</span></span>
+        <span class="uses">{{ f.uses }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="sources" aria-label="Other sources">
+    <div class="source">
+      <h3>From porcine pancreas</h3>
+      <p>Six trypsin grades, pancreatin and phospholipase A2, made by Neova Technologies in Canada.</p>
+      <ul>{% for s in ['trypsin','trypsin-se-pancreatin','phospholipase-a2'] %}<li><a href="/products/{{ s }}/">{{ by_slug[s].name }}</a></li>{% endfor %}</ul>
+    </div>
+    <div class="source">
+      <h3>From a cold-water aquatic source</h3>
+      <p>A non-mammalian trypsin reagent that detaches cells at room temperature.</p>
+      <ul><li><a href="/products/aquatryp/">{{ by_slug['aquatryp'].name }}</a></li></ul>
+    </div>
+    <div class="source">
+      <h3>Built on egg-white protein</h3>
+      <p>Hydrolysates, modified lysozyme and finished formulas.</p>
+      <ul>{% for s in ['na2r','lysoht','lysoguard-acnegel','lysoguard-immune'] %}<li><a href="/products/{{ s }}/">{{ by_slug[s].name }}</a></li>{% endfor %}</ul>
+    </div>
+    <div class="source">
+      <h3>In development</h3>
+      <p>A polyene antifungal looking for development partners.</p>
+      <ul><li><a href="/products/amcipatricin/">{{ by_slug['amcipatricin'].name }}</a></li></ul>
+    </div>
+  </section>
+</div>
+
+<section class="section" id="catalog-section">
+  <div class="wrap">
+    {% include "catalog_table.html" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Find by application</h2><p>Where each ingredient is used, and the questions buyers in each industry ask.</p></div></div>
+    <ul class="index">
+      {% for a in applications %}<li><a class="t" href="/applications/{{ a.slug }}/">{{ a.name }}</a><p>{{ a.lede }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Guides</h2><p>Longer answers to the questions that come up most.</p></div></div>
+    <ul class="index">
+      {% for g in guides %}<li><a class="t" href="/guides/{{ g.slug }}/">{{ g.name }}</a><p>{{ g.lede }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <h2>About this library</h2>
+      <p>Bioseutica publishes this library for formulators, food technologists, brewers, winemakers, nutritionists and lab scientists who need specifications and context in one place. The group's history goes back to 1947, and it has run an industrial-scale lysozyme plant since 1974. Its certifications include FSSC 22000, HACCP at its North American plants, GMP at its EU lysozyme plants, GDP from Swissmedic, and Kosher and Halal certification for lysozyme.</p>
+      <p><a href="/about/">More about Bioseutica</a> or <a href="/request/">send a request</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

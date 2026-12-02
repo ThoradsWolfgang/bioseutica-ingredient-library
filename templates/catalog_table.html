@@ -1,0 +1,28 @@
+<div class="section-head">
+  <div>
+    <h2 id="catalog-h">All ingredients</h2>
+    <p>Filter by name, organism, application or identifier, such as "beer", "clostridium" or "9001-63-2".</p>
+  </div>
+  <div class="finder">
+    <label for="finder" class="sans">Find an ingredient</label>
+    <input id="finder" type="search" placeholder="Try cheese, endotoxin or tryptophan" autocomplete="off">
+    <div id="finder-count" class="note" aria-live="polite"></div>
+  </div>
+</div>
+<table class="catalog" id="catalog" aria-labelledby="catalog-h">
+  <thead><tr><th scope="col">Ingredient</th><th scope="col">What it is</th><th scope="col">Source</th><th scope="col">Used in</th></tr></thead>
+  <tbody>
+  {% for fam in families %}
+    <tr class="group" data-family="{{ fam.key }}" id="{{ fam.key }}"><th colspan="4" scope="colgroup">{{ fam.name }}</th></tr>
+    {% for p in fam.products %}
+    <tr data-family="{{ fam.key }}" data-text="{{ p.search_text }}">
+      <th scope="row"><a href="/products/{{ p.slug }}/">{{ p.name }}</a></th>
+      <td class="what">{{ p.tagline }}</td>
+      <td class="src">{{ p.source_short }}</td>
+      <td class="used">{{ p.app_names|join(', ') }}</td>
+    </tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+<p class="empty" id="finder-empty" hidden>No ingredient matches that search. Try a broader term, or <a href="/request/?type=technical_question">ask Bioseutica's technical team</a>.</p>
