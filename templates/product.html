@@ -31,6 +31,20 @@
       <h2>Where it is used</h2>
       <ul class="mini-photo-grid">{% for a in apps %}<li><a href="{{ a.href }}"><span class="mp-img">{{ a.photo_thumb|safe }}</span><span><b>{{ a.name }}</b><span>{{ a.short }}</span></span></a></li>{% endfor %}</ul>
       {% endif %}
+      {% if shelf_items %}
+      <h2>Where you may have seen it</h2>
+      <ul class="shelf shelf-inline">
+        {% for e in shelf_items %}<li class="shelf-card">
+          <div class="sh-top"><span class="sh-ico">{{ e.icon_svg|safe }}</span><span class="sh-cat">{{ e.category }}</span></div>
+          <p class="sh-brand">{{ e.brand }}</p>
+          <p class="sh-prod">{{ e.product }}</p>
+          <p class="sh-text">{{ e.text }}</p>
+          <div class="sh-foot"><a class="sh-src" href="{{ e.source }}" rel="nofollow noopener" target="_blank">Source: {{ e.source_label }}</a></div>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="shelf-note">{{ shelf_note }}</p>
+      {% endif %}
       {{ faq_list(p.faqs) }}
       {{ request_form(product=p) }}
       {{ related_list(related) }}

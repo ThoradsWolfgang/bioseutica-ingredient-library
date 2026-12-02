@@ -66,6 +66,26 @@
   </div>
 </section>
 
+<section class="section shelf-section" id="on-the-shelf">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>You've probably met these ingredients already</h2><p>Familiar products whose ingredient lists name the proteins and enzymes on this site, from cheese and throat lozenges to pet care and lab kits.</p></div>
+    </div>
+    <ul class="shelf">
+      {% for e in shelf %}<li class="shelf-card">
+        <div class="sh-top"><span class="sh-ico">{{ e.icon_svg|safe }}</span><span class="sh-cat">{{ e.category }}</span></div>
+        <p class="sh-brand">{{ e.brand }}</p>
+        <p class="sh-prod">{{ e.product }}</p>
+        <p class="sh-text">{{ e.text }}</p>
+        <div class="sh-foot"><a class="sh-ing" href="{{ e.ing_href }}">{{ e.ingredient_label }}</a><a class="sh-src" href="{{ e.source }}" rel="nofollow noopener" target="_blank">Source: {{ e.source_label }}</a></div>
+      </li>
+      {% endfor %}
+      <li class="shelf-card shelf-cta"><p class="sh-brand">Your product next?</p><p class="sh-text">Formulating with lysozyme, egg-white proteins or enzymes? Bioseutica's specialists can help with dosing, documents and samples.</p><div class="sh-foot"><a class="btn yolk small" href="/ask/">Ask a specialist</a></div></li>
+    </ul>
+    <p class="shelf-note">{{ shelf_note }}</p>
+  </div>
+</section>
+
 <section class="section band-mint">
   <div class="wrap feature">
     <div class="copy">

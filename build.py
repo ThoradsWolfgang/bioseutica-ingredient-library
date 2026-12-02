@@ -24,6 +24,7 @@ from content.positioning import PRODUCT_POS, APP_POS, FAMILY_POS
 import illustrations as ill
 import photos as ph
 from content.engage import EGG_ROLES, PROBLEMS
+from content.shelf import SHELF, SHELF_NOTE
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
@@ -145,7 +146,7 @@ def render_body(s):
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                   trim_blocks=True, lstrip_blocks=True)
 VERSION = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
-COMMON = dict(site_name=SITE, version=VERSION, year=2026, reviewed=REVIEWED, fractions=FRACTIONS,
+COMMON = dict(shelf_note=SHELF_NOTE, site_name=SITE, version=VERSION, year=2026, reviewed=REVIEWED, fractions=FRACTIONS,
               families=families, products=products, by_slug=by_slug, applications=APPLICATIONS,
               science=science, all_products=products)
 pages = []
@@ -202,6 +203,16 @@ for pid, q, slug, why in PROBLEMS:
                      "href": pr["href"], "photo": pr["photo_finder"]})
 finder_json = safe_json({p["id"]: p for p in problems})
 
+shelf = []
+for e in SHELF:
+    pr = by_slug[e["ingredient"]]
+    shelf.append({**e, "ing_href": pr["href"], "icon_svg": ill.icon(e["icon"])})
+LYSO_FAMILY = {p["slug"] for p in products if p["family"] == "lysozyme"}
+def shelf_for(slug):
+    if slug == "lysozyme":
+        return [e for e in shelf if e["ingredient"] in LYSO_FAMILY]
+    return [e for e in shelf if e["ingredient"] == slug]
+
 website_ld = {"@type": "WebSite", "@id": BASE + "/#site", "name": SITE, "url": BASE + "/",
               "publisher": {"@id": ORG["@id"]}, "inLanguage": "en"}
 
@@ -209,7 +220,7 @@ write("/", "home.html", 1.0, section="home",
       page_title="Egg White Science: lysozyme, egg proteins and enzymes",
       description="The science of egg-white proteins and enzymes: how lysozyme, ovotransferrin, avidin and trypsin work, and how food, feed and pharma companies use them.",
       egg_chart=ill.egg_chart(FRACTIONS), mechanism=DIAGRAMS["mechanism"],
-      egg_roles=EGG_ROLES, egg_json=egg_json, problems=problems, finder_json=finder_json,
+      egg_roles=EGG_ROLES, egg_json=egg_json, problems=problems, finder_json=finder_json, shelf=shelf,
       history_photo=ph.img("antique_scope", (4, 3), "(max-width: 860px) 100vw, 50vw", alt=""),
       jsonld=[ld(ORG), ld(website_ld)])
 
@@ -232,7 +243,7 @@ for p in products:
           page_title=full_title(p["title"]), description=p["description"],
           fraction=FRACTION_BY_KEY.get(p["fraction"]) if p["fraction"] else None,
           body=render_body(p["body"]), apps=[apps_by_slug[a] for a in p["apps"]],
-          related=[by_slug[s] for s in p["related"]], jsonld=blocks)
+          related=[by_slug[s] for s in p["related"]], shelf_items=shelf_for(p["slug"]), jsonld=blocks)
 
 write("/applications/", "pages.html", 0.9, section="applications", kind="applications_index",
       heading="Applications", tagline="What each protein and enzyme does in brewing, winemaking, cheese, food, feed, supplements, the lab and medicine.",
