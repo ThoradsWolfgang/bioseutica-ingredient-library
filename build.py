@@ -18,6 +18,7 @@ from content.products_egg import PRODUCTS as P_EGG
 from content.products_enzymes import PRODUCTS as P_ENZ
 from content.applications import APPLICATIONS
 from content.guides import GUIDES
+from content.seo import TITLES, DESCRIPTIONS
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "public"
@@ -88,6 +89,9 @@ ORG = {
 }
 
 # ---------------------------------------------------------------- data prep
+for item in P_LYS + P_EGG + P_ENZ + APPLICATIONS + GUIDES:
+    item["title"] = TITLES.get(item["slug"], item["title"])
+    item["description"] = DESCRIPTIONS.get(item["slug"], item["description"])
 products = {p["slug"]: p for p in P_LYS + P_EGG + P_ENZ}
 missing = set(ORDER) ^ set(products)
 assert not missing, f"order/product mismatch: {missing}"
@@ -151,8 +155,8 @@ def faq_ld(faqs):
 
 
 def full_title(t):
-    suffix = " | Bioseutica Ingredient Library"
-    return t + suffix if len(t) + len(suffix) <= 70 else t + " | Bioseutica"
+    suffix = " | Bioseutica"
+    return t + suffix if len(t) + len(suffix) <= 65 else t
 
 
 def write(path, template, priority=0.6, **ctx):
@@ -175,8 +179,8 @@ website_ld = {"@type": "WebSite", "@id": BASE + "/#site", "name": "Bioseutica In
 
 # Home
 write("/", "home.html", 1.0, section="home",
-      page_title="Bioseutica Ingredient Library: egg-white proteins, lysozyme and enzymes",
-      description="Specifications, applications and regulatory status for Bioseutica's lysozyme, egg-white proteins, NA2R® and pancreatic enzymes, for food, feed, beverage, pharma and lab buyers.",
+      page_title="Bioseutica Ingredient Library: egg proteins and enzymes",
+      description="Specs, applications and regulatory status for Bioseutica's lysozyme, egg-white proteins, NA2R® and enzymes, for food, feed, pharma and lab buyers.",
       jsonld=[ld({**ORG}), ld(website_ld), ld({"@type": "ItemList", "name": "Bioseutica ingredients", "itemListElement": [
           {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/products/{p['slug']}/", "name": p["name"]} for i, p in enumerate(products)]})])
 
@@ -184,7 +188,7 @@ write("/", "home.html", 1.0, section="home",
 write("/products/", "pages.html", 0.9, section="products", kind="products_index",
       heading="All ingredients", tagline="Lysozyme products, egg-white proteins, specialty ingredients and enzymes from the Bioseutica group.",
       crumbs=[("Library", "/"), ("Products", None)],
-      page_title=full_title("All Bioseutica ingredients: lysozyme, egg proteins and enzymes"),
+      page_title=full_title("All ingredients: lysozyme, egg proteins, enzymes"),
       description="The complete Bioseutica catalog of 25 ingredients: lysozyme for cheese, wine, beer and feed, egg-white proteins, NA2R®, trypsin grades, PLA2 and more.",
       jsonld=[ld(breadcrumb([("Library", "/"), ("Products", "/products/")]))])
 
@@ -214,8 +218,8 @@ write("/applications/", "pages.html", 0.8, section="applications", kind="applica
       crumbs=[("Library", "/"), ("Applications", None)],
       items=[{"href": f"/applications/{a['slug']}/", "name": a["name"], "lede": a["lede"],
               "prods": ", ".join(strip_tags(by_slug[s]["name"]) for s in a["products"])} for a in APPLICATIONS],
-      page_title=full_title("Applications: brewing, wine, cheese, feed, cell culture and more"),
-      description="Bioseutica ingredients by application: brewing, winemaking, cheesemaking, food preservation, animal nutrition, supplements, cell culture, diagnostics, pharma and personal care.",
+      page_title=full_title("Applications: beer, wine, cheese, feed, cell culture"),
+      description="Bioseutica ingredients by application: brewing, wine, cheese, food, animal nutrition, supplements, cell culture, diagnostics, pharma and personal care.",
       jsonld=[ld(breadcrumb([("Library", "/"), ("Applications", "/applications/")]))])
 for a in APPLICATIONS:
     crumbs = [("Library", "/"), ("Applications", "/applications/"), (a["name"], f"/applications/{a['slug']}/")]
@@ -256,7 +260,7 @@ write("/about/", "pages.html", 0.5, section="about", kind="about", heading="Abou
       tagline="A group of protein and enzyme manufacturers with roots going back to 1947.",
       body=ABOUT, crumbs=[("Library", "/"), ("About", None)],
       official="https://www.bioseutica.com/the-group/about-us", official_label="The Bioseutica group on bioseutica.com",
-      page_title=full_title("About Bioseutica: history, group companies and certifications"),
+      page_title=full_title("About Bioseutica: history, group, certifications"),
       description="Bioseutica BV (Zeewolde, NL) and group companies Neova Technologies, Fordras and Healiva: history since 1947, certifications and contact details.",
       jsonld=[ld({**ORG}), ld(breadcrumb([("Library", "/"), ("About", "/about/")]))])
 
