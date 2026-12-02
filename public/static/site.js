@@ -1,3 +1,74 @@
+// Cookieless analytics: page views, referring sites, clicks out, form funnel.
+// No cookies or local storage. Events go to a first-party endpoint (see /privacy/).
+(function () {
+  "use strict";
+  var URL_ = "https://efzmijaeopaxkpjlknqf.supabase.co/functions/v1/ews-track";
+  var h = location.hostname;
+  var off = h === "localhost" || h === "127.0.0.1" || location.protocol === "file:" || navigator.webdriver;
+  var params = new URLSearchParams(location.search);
+  var utm = {};
+  ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (params.get(k)) utm[k] = params.get(k).slice(0, 120); });
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+
+  function track(e, extra) {
+    if (off) return;
+    var d = { e: e, p: location.pathname, t: document.title, r: document.referrer, u: utm, w: window.innerWidth, tz: tz, lang: navigator.language || "" };
+    if (extra) for (var k in extra) d[k] = extra[k];
+    var body = JSON.stringify(d);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([body], { type: "text/plain" }))) return;
+    } catch (err) {}
+    try { fetch(URL_, { method: "POST", body: body, keepalive: true, mode: "cors", headers: { "Content-Type": "text/plain" } }); } catch (err) {}
+  }
+  window.ewsTrack = track;
+  track("pageview");
+
+  // Engaged time (only while the tab is visible) and how far down the page people read.
+  var engaged = 0, since = document.visibilityState === "visible" ? Date.now() : 0, maxScroll = 0, sent = false;
+  function scrolled() {
+    var doc = document.documentElement;
+    var pct = Math.round(((window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1)) * 100);
+    if (pct > maxScroll) maxScroll = Math.min(100, pct);
+  }
+  window.addEventListener("scroll", scrolled, { passive: true }); scrolled();
+  function leave() {
+    if (since) { engaged += Date.now() - since; since = 0; }
+    if (sent || engaged < 1000) return;
+    sent = true;
+    track("leave", { ms: engaged, sc: maxScroll });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") leave(); else if (!sent) since = Date.now();
+  });
+  window.addEventListener("pagehide", leave);
+
+  // Clicks: links to other sites (bioseutica.com, sources) and calls to action.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    var url; try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.protocol === "mailto:") { track("outbound", { to: "mailto://" + url.pathname.split("@")[1], l: "email" }); return; }
+    if (url.hostname && url.hostname !== location.hostname) {
+      track("outbound", { to: url.origin + url.pathname, l: (a.textContent || "").trim().slice(0, 80) });
+    } else if (a.classList.contains("btn") || a.classList.contains("site-cta") || url.pathname === "/ask/") {
+      track("cta", { l: (url.pathname + " " + (a.textContent || "").trim()).slice(0, 120) });
+    }
+  }, true);
+
+  // Form funnel: seen, started. Sent and errors are reported by the form handler.
+  var form = document.getElementById("request-form");
+  if (form) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (x) { return x.isIntersecting; })) { track("form_view"); io.disconnect(); }
+      }, { threshold: 0.4 });
+      io.observe(form);
+    }
+    var started = false;
+    form.addEventListener("focusin", function () { if (!started) { started = true; track("form_start"); } });
+  }
+})();
+
 (function () {
   "use strict";
   var ENDPOINT = "https://efzmijaeopaxkpjlknqf.supabase.co/functions/v1/ingredient-hub-request";
@@ -122,6 +193,7 @@
       .then(function (res) { return res.json().then(function (j) { return { status: res.status, body: j }; }); })
       .then(function (r) {
         if (r.status === 200 && r.body.ok) {
+          if (window.ewsTrack) window.ewsTrack("form_submit", { l: payload.request_type + (payload.product_slug ? ":" + payload.product_slug : "") });
           form.reset();
           status.className = "form-status ok";
           status.textContent = "Question sent. Bioseutica's team will reply to " + email + ".";
@@ -132,6 +204,7 @@
           ? "Too many requests from this connection. Try again in an hour, or email contact@bioseutica.com."
           : r.body && r.body.error === "invalid_email" ? "That email address wasn't accepted. Check it and try again."
           : "Your question wasn't sent. Try again, or email contact@bioseutica.com.";
+        if (window.ewsTrack) window.ewsTrack("form_error", { l: String(r.status) + (r.body && r.body.error ? ":" + r.body.error : "") });
         status.className = "form-status err";
         status.textContent = msg;
         button.disabled = false;
@@ -180,9 +253,10 @@
     var link = card.querySelector(".ed-link");
     if (d.href) { link.hidden = false; link.href = d.href; link.textContent = d.cta; } else { link.hidden = true; }
   }
-  buttons.forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-seg")); }); });
+  function tracked(key) { pick(key); if (window.ewsTrack) window.ewsTrack("egg", { l: key }); }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { tracked(b.getAttribute("data-seg")); }); });
   chart.querySelectorAll(".seg").forEach(function (s) {
-    s.addEventListener("click", function () { pick(s.getAttribute("data-seg")); });
+    s.addEventListener("click", function () { tracked(s.getAttribute("data-seg")); });
     s.addEventListener("mouseenter", function () { pick(s.getAttribute("data-seg")); });
   });
 
@@ -198,6 +272,7 @@
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       var d = data[c.getAttribute("data-problem")]; if (!d) return;
+      if (window.ewsTrack) window.ewsTrack("finder", { l: c.getAttribute("data-problem") });
       chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
       ans.classList.remove("swap"); void ans.offsetWidth; ans.classList.add("swap");
       ans.querySelector(".fa-photo").innerHTML = d.photo;
@@ -229,6 +304,7 @@
     play.addEventListener("click", function () {
       if (timer) { clearInterval(timer); timer = null; go(0); play.textContent = "Play the reaction"; return; }
       var n = 1; go(n); play.textContent = "Stop";
+      if (window.ewsTrack) window.ewsTrack("mech", { l: location.pathname });
       timer = setInterval(function () {
         n += 1;
         if (n > 3) { clearInterval(timer); timer = null; play.textContent = "Play again"; setTimeout(function () { if (!timer) go(0); }, 2200); return; }
